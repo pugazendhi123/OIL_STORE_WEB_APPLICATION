@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Oil Store | Home</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #121212;
+      color: #e0e0e0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1f1f1f;
+      padding: 1rem 2rem;
+      flex-wrap: wrap;
+    }
+
+    nav h1 {
+      font-size: 1.8rem;
+      color: #ffa726;
+    }
+
+    .nav-links a {
+      margin-left: 15px;
+      text-decoration: none;
+      color: #ffa726;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffcc80;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 1rem;
+      background: linear-gradient(to bottom right, #212121, #1a1a1a);
+      color: #fff;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+
+    .hero a {
+      background: #ffa726;
+      color: #121212;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .hero a:hover {
+      background: #ff9800;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 3rem 1rem;
+      background-color: #1e1e1e;
+      gap: 2rem;
+    }
+
+    .feature-card {
+      flex: 1 1 250px;
+      background: #2a2a2a;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      color: #fff;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: scale(1.05);
+    }
+
+    .feature-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      color: #ffa726;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer {
+      background: #1f1f1f;
+      color: #aaa;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 2rem;
+      }
+
+      .nav-links {
+        margin-top: 1rem;
+        width: 100%;
+        text-align: center;
+      }
+
+      .nav-links a {
+        display: inline-block;
+        margin: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h1>Oil Store</h1>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h2>Pure & Natural Oils Delivered to Your Doorstep</h2>
+    <p>Explore our premium selection of groundnut, sesame, and coconut oils — crafted with tradition and quality.</p>
+    <a href="products.html">Shop Now</a>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <img src="images/groundnut-oil.jpg" alt="Groundnut Oil">
+      <h3>Groundnut Oil</h3>
+      <p>Rich in flavor and heart-healthy. Cold-pressed for maximum nutrients.</p>
+    </div>
+    <div class="feature-card">
+      <img src="images/sesame-oil.jpg" alt="Sesame Oil">
+      <h3>Sesame Oil</h3>
+      <p>Traditional taste enhancer. Great for skin, hair, and cooking!</p>
+    </div>
+    <div class="feature-card">
+      <img src="images/coconut-oil.jpg" alt="Coconut Oil">
+      <h3>Coconut Oil</h3>
+      <p>Multipurpose oil perfect for cooking, skincare, and haircare.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    &copy; 2025 Oil Store. All rights reserved.
+  </footer>
+
+</body>
+</html>

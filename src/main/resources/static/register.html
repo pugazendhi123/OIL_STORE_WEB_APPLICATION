@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register | Oil Store</title>
+  <style>
+    body { background-color: #121212; color: #e0e0e0; font-family: 'Segoe UI', sans-serif; }
+
+    nav, .footer { background: #1f1f1f; color: #ffa726; padding: 1rem 2rem; }
+
+    .container {
+      max-width: 400px;
+      margin: 3rem auto;
+      background: #1e1e1e;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.5);
+    }
+
+    h2 { text-align: center; margin-bottom: 1.5rem; color: #ffa726; }
+
+    label, input {
+      display: block;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    input {
+      padding: 10px;
+      background: #2a2a2a;
+      border: none;
+      color: #fff;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #ffa726;
+      border: none;
+      font-weight: bold;
+      border-radius: 5px;
+      color: #121212;
+      cursor: pointer;
+    }
+
+    button:hover { background: #ff9800; }
+
+    .login-link {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .login-link a {
+      color: #ffa726;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .login-link a:hover {
+      color: #ffcc80;
+    }
+
+    .footer { text-align: center; font-size: 0.9rem; color: #aaa; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h1>Oil Store</h1>
+  </nav>
+
+  <div class="container">
+    <h2>Register</h2>
+    <form id="registerForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required />
+
+      <label for="role">Role (e.g., USER or ADMIN)</label>
+      <input type="text" id="role" required />
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <div class="login-link">
+      Already have an account? <a href="login.html">Login here</a>.
+    </div>
+  </div>
+
+  <footer class="footer">
+    &copy; 2025 Oil Store. All rights reserved.
+  </footer>
+
+  <script>
+    const form = document.getElementById('registerForm');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const role = document.getElementById('role').value.trim();
+
+      const userData = {
+        name,
+        email,
+        password,
+        role
+      };
+
+      try {
+        const response = await fetch('http://localhost:9090/api/users', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(userData)
+        });
+
+        if (response.ok) {
+          alert('User registered successfully!');
+          window.location.href = 'login.html';
+        } else {
+          const errorData = await response.json();
+          alert('Registration failed: ' + (errorData.message || 'Unknown error'));
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('An error occurred during registration.');
+      }
+    });
+  </script>
+</body>
+</html>

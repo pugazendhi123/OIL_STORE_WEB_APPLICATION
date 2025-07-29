@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Dashboard | Oil Store</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #121212;
+      color: #e0e0e0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1f1f1f;
+      padding: 1rem 2rem;
+      flex-wrap: wrap;
+    }
+
+    nav h1 {
+      color: #ffa726;
+      font-size: 1.8rem;
+    }
+
+    .nav-links a {
+      margin-left: 15px;
+      text-decoration: none;
+      color: #ffa726;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #ffcc80;
+    }
+
+    .container {
+      padding: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .dashboard-card {
+      background-color: #1e1e1e;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .dashboard-card h2 {
+      color: #ffa726;
+      margin-bottom: 0.8rem;
+    }
+
+    .orders-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .order-item {
+      background: #2a2a2a;
+      border-radius: 8px;
+      padding: 1rem;
+      flex: 1 1 calc(50% - 1rem);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .order-image {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      border-radius: 5px;
+      border: 1px solid #ffa726;
+      background: #1f1f1f;
+    }
+
+    .order-info {
+      flex-grow: 1;
+      color: #e0e0e0;
+    }
+
+    .order-info p {
+      margin: 4px 0;
+    }
+
+    .footer {
+      background-color: #1f1f1f;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h1>Oil Store</h1>
+    <div class="nav-links">
+      <a href="products.html">Shop</a>
+      <a href="user-dashboard.html">Dashboard</a>
+      <a href="my-orders.html">My Orders</a>
+      <a href="index.html" id="logoutBtn">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="dashboard-card">
+      <h2 id="welcomeMessage">Welcome, User!</h2>
+      <p>Explore products, manage your cart, and view your orders here.</p>
+    </div>
+
+    <div class="dashboard-card">
+      <h2>Recent Orders</h2>
+      <div class="orders-list" id="ordersList">
+        <!-- Recent orders will be injected here -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    &copy; 2025 Oil Store. All rights reserved.
+  </footer>
+
+  <script>
+    // Map oil product names to image URLs (update paths as needed)
+    const oilImages = {
+      "Groundnut Oil": "images/groundnut-oil.jpg",
+      "Coconut Oil": "images/coconut-oil.jpg",
+      "Sesame Oil": "images/sesame-oil.jpg",
+      "Olive Oil": "images/olive-oil.jpg",
+      "Mustard Oil": "images/mustard-oil.jpg",
+      // Add more mappings here if needed
+    };
+
+    // On page load
+    document.addEventListener('DOMContentLoaded', async () => {
+      const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+      const welcomeMessage = document.getElementById('welcomeMessage');
+      const ordersList = document.getElementById('ordersList');
+
+      if (!loggedInUser) {
+        // If no logged in user found, redirect to login
+        window.location.href = 'index.html';
+        return;
+      }
+
+      // Show welcome message with user name
+      welcomeMessage.textContent = `Welcome, ${loggedInUser.name}!`;
+
+      try {
+        // Fetch all orders
+        const res = await fetch('http://localhost:9090/api/orders/all');
+        if (!res.ok) throw new Error('Failed to fetch orders');
+        const allOrders = await res.json();
+
+        // Filter orders by logged-in user id
+        const userOrders = allOrders
+          .filter(order => order.user && order.user.userId === loggedInUser.userId)
+          // Sort by order date descending (most recent first)
+          .sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate))
+          // Take 5 most recent
+          .slice(0, 5);
+
+        if (userOrders.length === 0) {
+          ordersList.innerHTML = '<p>You have no recent orders.</p>';
+          return;
+        }
+
+        // Create order cards
+        ordersList.innerHTML = userOrders.map(order => {
+          const imgSrc = oilImages[order.productName] || 'images/default-oil.png';
+
+          return `
+            <div class="order-item">
+              <img src="${imgSrc}" alt="${order.productName}" class="order-image" />
+              <div class="order-info">
+                <p><strong>Product:</strong> ${order.productName}</p>
+                <p><strong>Quantity:</strong> ${order.quantity}</p>
+                <p><strong>Total Price:</strong> ₹${order.totalPrice.toFixed(2)}</p>
+                <p><strong>Order Date:</strong> ${new Date(order.orderDate).toLocaleDateString()}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      } catch (error) {
+        console.error('Error loading orders:', error);
+        ordersList.innerHTML = '<p>Unable to load your recent orders.</p>';
+      }
+    });
+
+    // Logout link clears localStorage
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('loggedInUser');
+    });
+  </script>
+</body>
+</html>

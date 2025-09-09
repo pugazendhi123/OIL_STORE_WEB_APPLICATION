@@ -1,5 +1,6 @@
-target
-*.log
-*.iml
-.idea
+target/
 .git
+.gitignore
+README.md
+Dockerfile
+.dockerignore
